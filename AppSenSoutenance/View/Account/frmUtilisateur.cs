@@ -1,0 +1,48 @@
+﻿using AppSenSoutenance.Models;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace AppSenSoutenance.View.Account
+{
+    public partial class frmUtilisateur : Form
+    {
+        public frmUtilisateur()
+        {
+            InitializeComponent();
+        }
+        bdsensoutenanceContext db = new bdsensoutenanceContext();
+        private void btnAjouter_Click(object sender, EventArgs e)
+        {
+            Candidat candidat = new Candidat();
+            candidat.NomUtilisateur = txtNom.Text;
+            candidat.PrenomUtilisateur = txtPrenom.Text;
+            candidat.TelUtilisateur = txtTelephone.Text;
+            candidat.EmailUtilisateur = txtEmail.Text;
+            using (MD5 md5Hash = MD5.Create())
+            {
+                candidat.MotDePasse = Shared.Crypted.GetMd5Hash(md5Hash, "Passer 123");
+            }
+            candidat.MatriculeCandidat = txtMatricule.Text;
+            db.Candidats.Add(candidat);
+            db.SaveChanges();
+            ResetForm();
+        }
+
+            private void ResetForm()
+            {
+                dgUtilisateur.DataSource = db.Utilisateurs.Select(
+                    a=>new { a.IdUtilisateur, a.NomUtilisateur, a.PrenomUtilisateur, a.TelUtilisateur, a.EmailUtilisateur }).ToList();
+            }
+
+
+        
+    }
+}

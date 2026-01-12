@@ -1,0 +1,28 @@
+﻿using MySql.Data.EntityFramework;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AppSenSoutenance.Models
+{
+    //[DbConfigurationType(typeof(MySqlEFConfiguration))]
+
+    public class bdsensoutenanceContext: DbContext
+    {
+        public bdsensoutenanceContext() : base("conBdSensoutenance")
+        {
+        }
+        public  DbSet<AnneeAcademique> AnneeAcademiques { get; set; }
+        public  DbSet<Session> Sessions { get; set; }
+        public  DbSet<Soutenance> Soutenances { get; set; }
+        public  DbSet<Memoire> Memoires { get; set; }
+        public DbSet<Professeur> Professeurs { get; set; }
+        public DbSet<Utilisateur> Utilisateurs { get; set; }
+        public DbSet<Candidat> Candidats { get; set; }
+        public DbSet<Admin> Admins { get; set; }
+
+        }
+}
